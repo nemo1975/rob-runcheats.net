@@ -10,6 +10,7 @@ export interface PageSeoEntry {
 
 export const PAGE_SEO: Record<string, PageSeoEntry> = {
   '/': {
+    // Primary keyword: rob run cheats
     title: 'ROB RUN Cheats for PC | Features & Guides',
     description:
       'ROB RUN Cheats for Windows PC — review listed software, features, roulette tools, and setup notes before checkout on rob-runcheats.net.',

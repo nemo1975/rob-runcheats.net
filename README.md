@@ -1,43 +1,22 @@
-# AION 2 Cheats
+# ROB RUN Cheats
 
-Marketing site for [aion2cheats.org](https://aion2cheats.org) — listed AION 2 overlay tools for the global Windows PC client.
+Marketing site for [rob-runcheats.net](https://rob-runcheats.net) — ROB RUN software notes, store listings, roulette tools, setup guidance, and status checks for Windows PC.
 
-AION 2 is NC’s free-to-play, sky-battlefield MMORPG on Unreal Engine 5. The global service launched on 5 October 2026 for Windows PC via [Steam](https://store.steampowered.com/app/3393110/AION_2/) and NC’s PURPLE launcher. Steam and PURPLE share the same servers (NA, SA, EU, Japan). This site documents the current vendor listing for that PC client only.
+ROB RUN is KEFIR’s crime-sandbox title set in Looty Bay. This site documents the current vendor listings for the Windows PC client only. Confirm each product page and the status page before checkout.
 
 ## What the listing covers
 
-Features are taken from the live product page. The site does not invent modules, anti-cheat status, or “undetected” claims.
+Features and modules are taken from the live product pages. The site does not invent modules, anti-cheat status, or “undetected” claims.
 
-- Player ESP — nameplates, class, level, faction (Elyos / Asmodian / Balaur), distance, flying or grounded state
-- Soft aim — optional assist with FOV, smoothness, bone selection, and faction / party filters
-- Flight and aerial markers — altitude, glide / wing state, sky contested zones
-- World and PvE markers — NPC, elite, world boss, dungeon, quest, and portal overlays
-- Gathering node ESP — ore, herb, material, and chest filters
-- 2D radar — faction color coding
-- Overlay and config — stream-proof overlay, combat mode, colors, panic key, saveable configs
+- Main ROB RUN listing — review features and requirements before purchase
+- Rob Run Roulette — casino roulette outcome tools listed separately
+- HWID Spoofer — separate utility listing
+- Cloud DMA — separate Hyper-V / guided install listing
+- Setup and status notes for Windows PC and Early Access patches
 
-Farming bots and quest automation are **not** listed.
+## Plans and checkout
 
-## Plans
-
-| Plan | Price | Term |
-| --- | --- | --- |
-| Monthly | $35 USD | 30 days (P30D) |
-| Lifetime | $150 USD | P99Y |
-
-Both plans use the same listed feature set. Checkout goes through `/go/` (vendor redirect). Re-check the [status](https://aion2cheats.org/status/) page after every AION 2 client update.
-
-## Game context (for editors)
-
-Use this when writing or translating copy. Do not present it as a product guarantee.
-
-- Platform: Windows 10 / 11, 64-bit (official). Steam and PURPLE share servers and content.
-- Combat: Daevas, flight, faction war across Atreia.
-- Site languages: English, German, French, Spanish, Portuguese, Russian, Japanese, Korean, Simplified Chinese, Traditional Chinese, Hebrew, Turkish, Arabic, Vietnamese, Polish.
-- Official game UI languages include EN, DE, FR, ES, PT-BR, RU, JA, KO (and Chinese on some global listings).
-- Compatibility is patch-dependent. NC runs anti-bot measures; this site does not name a Western anti-cheat or promise bypass.
-
-Support: [support@aion2cheats.org](mailto:support@aion2cheats.org)
+Checkout goes through `/go/` (vendor redirect). Re-check the [status](https://rob-runcheats.net/status/) page after every ROB RUN client update.
 
 ## Stack
 
@@ -66,11 +45,14 @@ npm start
 | Path | Purpose |
 | --- | --- |
 | `/` | Home — features, guides, updates |
-| `/store/` | Product, screenshots, monthly vs lifetime |
-| `/features/` | Module list |
+| `/features/` | Module and tool overview |
+| `/store/` | Catalog |
+| `/store/rob-run/` | Main ROB RUN product |
+| `/store/rob-run-roulette/` | Roulette listing |
+| `/store/hwid-spoofer/` | HWID Spoofer listing |
+| `/store/cloud-dma/` | Cloud DMA listing |
 | `/status/` | Compatibility notes after patches |
-| `/setup/` / `/pc/` | Windows PC setup |
-| `/esp/` `/aim/` `/flight/` `/radar/` `/nodes/` `/world/` | Feature guides |
+| `/setup/` | Windows PC setup |
 | `/blog/` `/forum/` `/faq/` | Guides, Q&A, FAQ |
 | `/go/` | Checkout redirect (not indexed) |
 
@@ -80,8 +62,10 @@ Copy and SEO titles live in `src/i18n/en.ts`, `src/config/pageSeo.ts`, and `publ
 
 - **Cloudflare Pages / Wrangler:** `wrangler.jsonc` serves `dist/` through `workers/seo-edge.js`.
 - **Nixpacks / Node host:** `nixpacks.toml` runs `npm ci`, `npm run build`, then `npm start`.
-- After go-live, submit `https://aion2cheats.org/sitemap.xml` in Search Console. See [docs/search-console.md](docs/search-console.md).
+- After go-live, submit `https://rob-runcheats.net/sitemap.xml` in Search Console. See [docs/search-console.md](docs/search-console.md).
+
+Support: [support@rob-runcheats.net](mailto:support@rob-runcheats.net)
 
 ## License
 
-Site source is for the aion2cheats.org project. AION 2, Atreia, Elyos, Asmodian, Balaur, Steam, and PURPLE are trademarks of their owners. This repository is not affiliated with NC.
+Site source is for the rob-runcheats.net project. ROB RUN, Looty Bay, and KEFIR are trademarks of their owners. This repository is not affiliated with KEFIR.
