@@ -27,7 +27,7 @@ const FALLBACK_SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
 const COVER_PATHS = new Set([
   '/opengraph.jpg',
   '/og.jpg',
-  '/images/gameplay/aion2-lab-combat.jpg',
+  '/images/gameplay/rob-run-cheats-heist-lobby-esp.jpg',
 ]);
 const COVER_ASSET = '/opengraph.jpg';
 
