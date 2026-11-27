@@ -1,0 +1,23 @@
+{
+  "name": "ROB RUN Cheats",
+  "short_name": "ROB RUN Cheats",
+  "description": "ROB RUN Cheats for Windows PC — store listings, features, roulette tools, and setup notes.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0909",
+  "theme_color": "#7f1d1d",
+  "lang": "en-US",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

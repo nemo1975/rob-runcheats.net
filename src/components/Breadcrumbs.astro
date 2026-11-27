@@ -1,0 +1,38 @@
+---
+import type { BreadcrumbItem } from '../utils/schema';
+import {
+  Breadcrumb,
+  BreadcrumbItem as CrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/starwind/breadcrumb';
+
+interface Props {
+  items: BreadcrumbItem[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<Breadcrumb class:list={['mb-4', className]}>
+  <BreadcrumbList class:list={[className?.includes('justify-center') && 'justify-center']}>
+    {items.map((item, index) => {
+      const isLast = index === items.length - 1;
+      return (
+        <>
+          <CrumbItem>
+            {isLast ? (
+              <BreadcrumbPage>{item.name}</BreadcrumbPage>
+            ) : (
+              <BreadcrumbLink href={item.path}>{item.name}</BreadcrumbLink>
+            )}
+          </CrumbItem>
+          {!isLast && <BreadcrumbSeparator />}
+        </>
+      );
+    })}
+  </BreadcrumbList>
+</Breadcrumb>

@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactSupportSection from '../components/ContactSupportSection.astro';
+import SiteBuyCta from '../components/SiteBuyCta.astro';
+import { resolvePageSeo } from '../config/seo';
+import { breadcrumbSchema, webPageSchema } from '../utils/schema';
+
+const seo = resolvePageSeo('/support/');
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Support', path: '/support/' },
+];
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    webPageSchema({
+      name: seo.title,
+      description: seo.description,
+      url: '/support/',
+    }),
+    breadcrumbSchema(breadcrumbs),
+  ]}
+>
+  <div class="mx-auto max-w-6xl px-5 pt-8 md:pt-10">
+    <Breadcrumbs items={breadcrumbs} class="justify-center" />
+  </div>
+  <ContactSupportSection showTicketTips titleId="support-page-title" />
+  <SiteBuyCta />
+</BaseLayout>

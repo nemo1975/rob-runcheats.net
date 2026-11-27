@@ -1,0 +1,53 @@
+---
+import '../styles/blog-pages.css';
+import BlogPostCta from './BlogPostCta.astro';
+import Icon from './icons/Icon.astro';
+import { Button } from '@/components/starwind/button';
+import { PRIMARY_CHECKOUT_PATH } from '../config/checkout';
+import { ROUTES } from '../utils/path';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const title = 'Ready to buy ROB RUN Cheats?';
+const html =
+  'Continue to checkout for current access details. Prefer to compare listings first? Open the <a href="/store/">store</a> page on this site.';
+---
+
+<section class:list={['site-buy-cta', className]} aria-label={title}>
+  <div class="site-buy-cta__inner">
+    <BlogPostCta title={title} html={html} href={PRIMARY_CHECKOUT_PATH} />
+    <nav class="blog-article__actions" aria-label="Buy or browse ROB RUN Cheats">
+      <Button as="a" href={PRIMARY_CHECKOUT_PATH} variant="primary" aria-label="Buy ROB RUN Cheats">
+        Buy now
+        <Icon name="arrowRight" size={17} />
+      </Button>
+      <Button as="a" href={ROUTES.store} variant="outline">View store</Button>
+      <Button as="a" href={ROUTES.blog} variant="outline">
+        More articles
+        <Icon name="arrowRight" size={17} />
+      </Button>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .site-buy-cta {
+    border-top: 1px solid var(--border);
+    background: color-mix(in oklch, var(--muted) 18%, transparent);
+    padding-block: 2.5rem 3.25rem;
+  }
+
+  .site-buy-cta__inner {
+    width: min(100% - 2.5rem, 72rem);
+    margin-inline: auto;
+  }
+
+  .site-buy-cta :global(.blog-post-cta) {
+    margin-top: 0;
+    margin-bottom: 1.25rem;
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+import CheckoutHop from '../../components/CheckoutHop.astro';
+import { CHECKOUT_SLUG_TO_PRODUCT } from '../../config/checkout';
+
+export function getStaticPaths() {
+  return Object.keys(CHECKOUT_SLUG_TO_PRODUCT).map((slug) => ({ params: { slug } }));
+}
+
+const product = CHECKOUT_SLUG_TO_PRODUCT[Astro.params.slug!] ?? 'rob-run';
+---
+
+<CheckoutHop product={product} />

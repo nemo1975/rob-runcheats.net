@@ -1,0 +1,117 @@
+---
+import '../styles/product-cheat-page.css';
+import '../styles/store-catalog.css';
+import type { ProductPage } from '../data/products';
+import type { BreadcrumbItem } from '../utils/schema';
+import { getRelatedBlogPostsForProduct } from '../data/blog';
+import ProductScreenshotGallery from './ProductScreenshotGallery.astro';
+import { getProductFaqs } from '../data/faq';
+import SiteFaqSection from './SiteFaqSection.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import ProductDetailHeader from './product/ProductDetailHeader.astro';
+import ProductCheckoutPanel from './product/ProductCheckoutPanel.astro';
+import ProductHighlightsSection from './product/ProductHighlightsSection.astro';
+import ProductFeaturesSection from './product/ProductFeaturesSection.astro';
+import ProductDescriptionSection from './product/ProductDescriptionSection.astro';
+import ProductExperienceSection from './product/ProductExperienceSection.astro';
+import ProductRelatedGuidesSection from './product/ProductRelatedGuidesSection.astro';
+import { Badge } from '@/components/starwind/badge';
+
+interface Props {
+  product: ProductPage;
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const { product, breadcrumbs } = Astro.props;
+const productFaqs = getProductFaqs(product.slug, product.kind);
+const relatedPosts = getRelatedBlogPostsForProduct(product.relatedBlogSlugs, 8);
+
+const descriptionBlocks = [
+  ...product.overview.paragraphs.map((text) => ({ type: 'p' as const, text })),
+  ...(product.about ?? []),
+  ...product.body,
+];
+
+const showDescToggle = descriptionBlocks.length > 2;
+---
+
+<div class="product-detail">
+<section class="product-detail-hero py-8 md:py-12">
+  <div class="mx-auto max-w-6xl px-5">
+    {breadcrumbs && <Breadcrumbs items={breadcrumbs} class="product-detail__breadcrumbs" />}
+
+    <div class="mt-6">
+      <ProductDetailHeader product={product} />
+    </div>
+
+    <div class="product-detail-hero__grid mt-10 grid items-start gap-8">
+      <ProductScreenshotGallery images={product.images} id={`gallery-${product.slug}`} />
+      <ProductCheckoutPanel product={product} />
+    </div>
+
+    {
+      product.inShort && (
+        <div class="product-in-short" aria-labelledby={`in-short-${product.slug}`}>
+          <p class="section-header__eyebrow">{product.inShort.eyebrow}</p>
+          <h2 id={`in-short-${product.slug}`} class="section-header__title mt-0">
+            {product.inShort.title}
+          </h2>
+          <p class="section-header__subtitle mt-3 max-w-2xl !mx-0 !text-left">{product.inShort.desc}</p>
+          <ul class="product-in-short__tags" aria-label={`${product.name} highlights`}>
+            {product.inShort.tags.map((tag) => (
+              <li>
+                <Badge variant="outline" size="lg" class="rounded-full px-4 py-2">
+                  {tag}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<ProductHighlightsSection product={product} />
+
+<ProductDescriptionSection
+  overviewTitle={product.overview.title}
+  blocks={descriptionBlocks}
+  showToggle={showDescToggle}
+/>
+
+<ProductFeaturesSection features={product.fullFeatures} productName={product.name} />
+
+<ProductExperienceSection
+  images={product.images}
+  acquisition={product.acquisition}
+  productName={product.name}
+/>
+
+<ProductRelatedGuidesSection posts={relatedPosts} productName={product.name} />
+
+<SiteFaqSection
+  id="faq"
+  items={productFaqs}
+  titleId={`catalog-faq-${product.slug}`}
+  class="border-t border-border bg-transparent"
+/>
+</div>
+
+<script>
+  const initProductDetailUi = () => {
+    document.querySelectorAll('[data-desc-toggle]').forEach((btn) => {
+      if (btn.hasAttribute('data-desc-bound')) return;
+      btn.setAttribute('data-desc-bound', '');
+      btn.addEventListener('click', () => {
+        const wrap = btn.closest('[data-desc-wrap]');
+        if (!wrap) return;
+        const open = wrap.classList.toggle('open');
+        btn.textContent = open ? btn.getAttribute('data-less') ?? 'Show less' : btn.getAttribute('data-more') ?? 'Show more';
+      });
+    });
+  };
+
+  initProductDetailUi();
+  document.addEventListener('astro:after-swap', initProductDetailUi);
+</script>

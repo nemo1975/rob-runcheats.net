@@ -1,0 +1,10 @@
+---
+import { forumPosts } from '../../data/forum';
+import { forumPostPath } from '../../utils/path';
+
+export function getStaticPaths() {
+  return forumPosts.map((post) => ({ params: { slug: post.slug } }));
+}
+
+return Astro.redirect(forumPostPath(Astro.params.slug!), 301);
+---

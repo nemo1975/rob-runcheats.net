@@ -1,0 +1,242 @@
+---
+import "@/styles/starwind.css";
+import { t } from '../i18n';
+import {
+  RSS_FEED_PATH,
+  TWITTER_CREATOR,
+  TWITTER_SITE,
+  canonicalUrl,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_WIDTH,
+  GA_MEASUREMENT_ID,
+  absoluteAssetUrl,
+  shareImagePath,
+  shareImageType,
+} from '../config/seo';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  articlePublishedTime?: string;
+  articleModifiedTime?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title = t.site.title,
+  description = t.site.description,
+  ogImage = DEFAULT_OG_IMAGE,
+  ogImageAlt = title,
+  ogType = 'website',
+  articlePublishedTime,
+  articleModifiedTime,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const canonical = canonicalUrl(Astro.url.pathname);
+const resolvedOgImage = shareImagePath(ogImage);
+const ogImageUrl = absoluteAssetUrl(resolvedOgImage);
+const ogImageMime = shareImageType(resolvedOgImage);
+const robotsContent = noindex
+  ? 'noindex, nofollow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+---
+
+<!doctype html>
+<html lang="en" class="dark" style="color-scheme: dark" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <script is:inline>
+      (function () {
+        try {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = 'dark';
+          localStorage.setItem('colorTheme', 'dark');
+          localStorage.setItem('starwind-theme', 'dark');
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+        try {
+          var params = new URLSearchParams(location.search);
+          var hl = params.get('hl') || localStorage.getItem('site-locale') || 'en';
+          var rtl = hl === 'he' || hl === 'ar';
+          document.documentElement.lang = hl === 'zh' ? 'zh-Hans' : hl === 'zh-TW' ? 'zh-Hant' : hl;
+          document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+          document.documentElement.dataset.locale = hl;
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="google" content="notranslate" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={t.site.name} />
+    <meta name="robots" content={robotsContent} />
+    <meta name="googlebot" content={robotsContent} />
+    <meta name="theme-color" content="#7f1d1d" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={canonical} />
+    {
+      [
+        ['de', 'de'],
+        ['fr', 'fr'],
+        ['es', 'es'],
+        ['pt', 'pt'],
+        ['ru', 'ru'],
+        ['ja', 'ja'],
+        ['ko', 'ko'],
+        ['zh-Hans', 'zh'],
+        ['zh-Hant', 'zh-TW'],
+        ['he', 'he'],
+        ['tr', 'tr'],
+        ['ar', 'ar'],
+        ['vi', 'vi'],
+        ['pl', 'pl'],
+      ].map(([hreflang, hl]) => (
+        <link rel="alternate" hreflang={hreflang} href={`${canonical}${canonical.includes('?') ? '&' : '?'}hl=${hl}`} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${t.site.name} Blog RSS`}
+      href={RSS_FEED_PATH}
+    />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content={ogImageMime} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:image:width" content={String(DEFAULT_OG_IMAGE_WIDTH)} />
+    <meta property="og:image:height" content={String(DEFAULT_OG_IMAGE_HEIGHT)} />
+    <link rel="image_src" href={ogImageUrl} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={t.site.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="zh_TW" />
+    <meta property="og:locale:alternate" content="he_IL" />
+    <meta property="og:locale:alternate" content="tr_TR" />
+    <meta property="og:locale:alternate" content="ar_SA" />
+    <meta property="og:locale:alternate" content="vi_VN" />
+    <meta property="og:locale:alternate" content="pl_PL" />
+
+    {
+      ogType === 'article' && articlePublishedTime && (
+        <>
+          <meta property="article:published_time" content={articlePublishedTime} />
+          <meta
+            property="article:modified_time"
+            content={articleModifiedTime ?? articlePublishedTime}
+          />
+          <meta property="article:author" content={t.site.name} />
+        </>
+      )
+    }
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    {TWITTER_SITE && <meta name="twitter:site" content={TWITTER_SITE} />}
+    {TWITTER_CREATOR && <meta name="twitter:creator" content={TWITTER_CREATOR} />}
+
+    {jsonLd && <JsonLd data={jsonLd} />}
+    <slot name="head" />
+
+  </head>
+  <body class="min-h-screen text-foreground">
+    <div class="site-atmosphere" aria-hidden="true"></div>
+    <button type="button" class="skip-link" data-skip-to-main>{t.ui.skipLink}</button>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/site.ts';
+
+      const bootLocale = () => {
+        void import('../scripts/apply-locale.ts').then((mod) => mod.initLocale());
+      };
+
+      let prefersNonEnglish = false;
+      try {
+        const hl =
+          new URLSearchParams(location.search).get('hl') ||
+          localStorage.getItem('site-locale') ||
+          'en';
+        prefersNonEnglish = hl !== 'en';
+      } catch {
+        prefersNonEnglish = false;
+      }
+
+      if (prefersNonEnglish) {
+        bootLocale();
+      } else if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(bootLocale, { timeout: 4000 });
+      } else {
+        window.setTimeout(bootLocale, 2500);
+      }
+    </script>
+    {
+      GA_MEASUREMENT_ID && (
+        <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+          (() => {
+            const loadGa = () => {
+              if (window.__gaLoaded) return;
+              window.__gaLoaded = true;
+              window.dataLayer = window.dataLayer || [];
+              function gtag() {
+                dataLayer.push(arguments);
+              }
+              gtag('js', new Date());
+              gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true });
+              const s = document.createElement('script');
+              s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
+              s.async = true;
+              document.head.appendChild(s);
+            };
+            const onReady = () => {
+              if (typeof window.requestIdleCallback === 'function') {
+                window.requestIdleCallback(loadGa, { timeout: 4000 });
+              } else {
+                window.setTimeout(loadGa, 2500);
+              }
+            };
+            if (document.readyState === 'complete') onReady();
+            else window.addEventListener('load', onReady, { once: true });
+          })();
+        </script>
+      )
+    }
+  </body>
+</html>

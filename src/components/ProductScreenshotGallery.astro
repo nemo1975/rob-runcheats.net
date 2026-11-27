@@ -1,0 +1,190 @@
+---
+import '../styles/product-cheat-page.css';
+import type { ProductSlide } from '../data/products';
+import Icon from './icons/Icon.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+import {
+  CARD_IMAGE_WIDTHS,
+  DEFAULT_IMAGE_WIDTHS,
+  defaultWebpSrc,
+  responsiveSrcSet,
+  THUMB_IMAGE_WIDTHS,
+} from '../utils/responsiveImage';
+
+interface Props {
+  images: ProductSlide[];
+  id?: string;
+  compact?: boolean;
+}
+
+const { images, id = 'product-screenshots', compact = false } = Astro.props;
+const hasThumbs = images.length > 1;
+const first = images[0];
+---
+
+<div
+  class:list={[
+    'product-gallery',
+    !hasThumbs && 'product-gallery--single',
+    compact && 'product-gallery--compact',
+  ]}
+  id={id}
+  data-product-gallery
+>
+  <div class="product-gallery__stage relative min-w-0 overflow-hidden rounded-xl border border-border bg-muted/20">
+    <div class="product-gallery__main cursor-zoom-in overflow-hidden">
+      {
+        first && (
+          <ResponsiveImage
+            src={first.src}
+            alt={first.alt}
+            width={640}
+            height={360}
+            widths={CARD_IMAGE_WIDTHS}
+            loading="eager"
+            fetchPriority="high"
+            sizes={compact ? '(min-width: 768px) 560px, 230px' : '(min-width: 1024px) 640px, 230px'}
+            class="product-gallery__image w-full object-cover"
+          />
+        )
+      }
+    </div>
+    {
+      hasThumbs && (
+        <>
+          <button
+            type="button"
+            class="slide-nav slide-nav--prev"
+            data-product-gallery-prev
+            aria-label="Previous screenshot"
+          >
+            <Icon name="chevronLeft" size={18} />
+          </button>
+          <button
+            type="button"
+            class="slide-nav slide-nav--next"
+            data-product-gallery-next
+            aria-label="Next screenshot"
+          >
+            <Icon name="chevronRight" size={18} />
+          </button>
+        </>
+      )
+    }
+  </div>
+
+  {
+    hasThumbs && (
+      <div class="product-gallery__thumbs" role="tablist" aria-label="Product screenshots" data-lenis-prevent>
+        {images.map((img, i) => (
+          <button
+            type="button"
+            class:list={['product-gallery__thumb', i === 0 && 'is-active']}
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-label={`Screenshot ${i + 1}`}
+            data-product-gallery-thumb
+            data-index={i}
+            data-src={defaultWebpSrc(img.src, DEFAULT_IMAGE_WIDTHS)}
+            data-srcset={responsiveSrcSet(img.src)}
+            data-alt={img.alt}
+          >
+            <ResponsiveImage
+              src={img.src}
+              alt={img.alt}
+              width={320}
+              height={180}
+              widths={THUMB_IMAGE_WIDTHS}
+              loading="lazy"
+              sizes="148px"
+              class="size-full object-cover"
+            />
+          </button>
+        ))}
+      </div>
+    )
+  }
+</div>
+
+<script>
+  const GALLERY_AUTOPLAY_MS = 4800;
+
+  const initProductGalleries = () => {
+    document.querySelectorAll('[data-product-gallery]').forEach((root) => {
+      if (root.hasAttribute('data-gallery-bound')) return;
+      root.setAttribute('data-gallery-bound', '');
+
+      const main = root.querySelector<HTMLImageElement>('.product-gallery__image');
+      const thumbs = [...root.querySelectorAll<HTMLButtonElement>('[data-product-gallery-thumb]')];
+      const prev = root.querySelector<HTMLButtonElement>('[data-product-gallery-prev]');
+      const next = root.querySelector<HTMLButtonElement>('[data-product-gallery-next]');
+      if (!main || !thumbs.length) return;
+
+      let index = 0;
+      let timer = 0;
+      let paused = false;
+
+      const clearTimer = () => {
+        if (timer) window.clearTimeout(timer);
+        timer = 0;
+      };
+
+      const schedule = () => {
+        clearTimer();
+        if (paused || document.hidden) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        timer = window.setTimeout(() => select(index + 1), GALLERY_AUTOPLAY_MS);
+      };
+
+      const select = (nextIndex: number) => {
+        index = (nextIndex + thumbs.length) % thumbs.length;
+        const thumb = thumbs[index];
+        if (!thumb) return;
+
+        const alt = thumb.getAttribute('data-alt');
+        const fullSrc = thumb.getAttribute('data-src');
+        const fullSrcset = thumb.getAttribute('data-srcset');
+        const pictureSource = root.querySelector<HTMLSourceElement>('.product-gallery__main source');
+        if (fullSrc) main.src = fullSrc;
+        if (fullSrcset) {
+          main.srcset = fullSrcset;
+          if (pictureSource) pictureSource.srcset = fullSrcset;
+        }
+        if (alt) main.alt = alt;
+        thumbs.forEach((t, i) => {
+          const active = i === index;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        thumb.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+        schedule();
+      };
+
+      thumbs.forEach((thumb, i) => {
+        thumb.addEventListener('click', () => select(i));
+      });
+      prev?.addEventListener('click', () => select(index - 1));
+      next?.addEventListener('click', () => select(index + 1));
+
+      root.addEventListener('mouseenter', () => {
+        paused = true;
+        clearTimer();
+      });
+      root.addEventListener('mouseleave', () => {
+        paused = false;
+        schedule();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) clearTimer();
+        else if (!paused) schedule();
+      });
+
+      schedule();
+    });
+  };
+
+  initProductGalleries();
+  document.addEventListener('astro:page-load', initProductGalleries);
+  document.addEventListener('astro:after-swap', initProductGalleries);
+</script>

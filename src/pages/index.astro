@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import FeaturesSection from '../components/FeaturesSection.astro';
+import WhySetupSection from '../components/WhySetupSection.astro';
+import ProductsSection from '../components/ProductsSection.astro';
+import ContentSections from '../components/ContentSections.astro';
+import { resolvePageSeo } from '../config/seo';
+import { faqPageSchema, organizationSchema, websiteSchema } from '../utils/schema';
+import { getLandingFaqs } from '../data/faq';
+import { webpSrc } from '../utils/responsiveImage';
+import { screenshotByRank } from '../data/screenshots';
+
+const seo = resolvePageSeo('/');
+const homeFaqs = getLandingFaqs();
+const heroShot = screenshotByRank(0);
+const heroLcpImage = webpSrc(heroShot.src, 400);
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  ogImage={heroShot.src}
+  ogImageAlt={heroShot.alt}
+  jsonLd={[websiteSchema(), organizationSchema(), faqPageSchema(homeFaqs.map((f, i) => ({ num: String(i + 1).padStart(2, '0'), q: f.q, a: f.a.replace(/<[^>]+>/g, '') })))]}
+>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href={heroLcpImage}
+    type="image/webp"
+    media="(max-width: 1023px)"
+    fetchpriority="high"
+  />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href={webpSrc(heroShot.src, 640)}
+    type="image/webp"
+    media="(min-width: 1024px)"
+    fetchpriority="high"
+  />
+  <HeroSection />
+  <FeaturesSection />
+  <ProductsSection />
+  <WhySetupSection />
+  <ContentSections />
+</BaseLayout>

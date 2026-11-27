@@ -1,0 +1,66 @@
+---
+import '../../styles/product-cheat-page.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { cheatPages, productHub, productPages } from '../../data/products';
+import { screenshotByRank } from '../../data/screenshots';
+import { resolvePageSeo } from '../../config/seo';
+import { breadcrumbSchema, productSchema } from '../../utils/schema';
+import StoreCatalog from '../../components/StoreCatalog.astro';
+import { webpSrc } from '../../utils/responsiveImage';
+
+const seo = resolvePageSeo('/store/');
+const main = cheatPages[0]!;
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Products', path: productHub.path },
+];
+const heroShot = screenshotByRank(0);
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  ogImage={heroShot.src}
+  ogImageAlt={heroShot.alt}
+  jsonLd={[
+    productSchema({
+      name: main.title,
+      description: productHub.description,
+      url: productHub.path,
+      offerUrl: main.buyUrl,
+      image: main.images[0]?.src,
+      sku: main.slug,
+    }),
+    breadcrumbSchema(breadcrumbs),
+    ...productPages.map((product) =>
+      productSchema({
+        name: product.title,
+        description: product.desc,
+        url: `/store/${product.slug}/`,
+        offerUrl: product.buyUrl,
+        image: product.images[0]?.src,
+        sku: product.slug,
+      }),
+    ),
+  ]}
+>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href={webpSrc(heroShot.src, 400)}
+    type="image/webp"
+    media="(max-width: 1023px)"
+    fetchpriority="high"
+  />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href={webpSrc(heroShot.src, 640)}
+    type="image/webp"
+    media="(min-width: 1024px)"
+    fetchpriority="high"
+  />
+  <StoreCatalog />
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import type { ProductPage } from '../../data/products';
+import { Badge } from '@/components/starwind/badge';
+
+interface Props {
+  product: ProductPage;
+}
+
+const { product } = Astro.props;
+const categoryLabel = product.category ?? product.storeCategory;
+---
+
+<header class="product-detail-header space-y-4">
+  <div class="flex flex-wrap items-center gap-2">
+    <Badge variant="secondary">{product.badge}</Badge>
+    {product.variant === 'limited' && <Badge variant="warning">Limited</Badge>}
+    {product.kind === 'tier' && product.tier && <Badge variant="outline">{product.tier}</Badge>}
+    {product.kind === 'tier' && <Badge variant="outline">PC</Badge>}
+    {product.kind === 'utility' && categoryLabel && (
+      <Badge variant="outline">{categoryLabel}</Badge>
+    )}
+  </div>
+  <h1 class="max-w-3xl text-3xl font-bold normal-case leading-tight md:text-4xl">{product.title}</h1>
+  <p class="max-w-2xl text-lg leading-relaxed text-muted-foreground">{product.subtitle || product.desc}</p>
+</header>

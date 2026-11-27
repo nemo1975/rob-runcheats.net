@@ -1,0 +1,122 @@
+---
+import '../styles/store-catalog.css';
+import { t } from '../i18n';
+import { cheatPages, productHub, utilityPages } from '../data/products';
+import SectionHeader from './SectionHeader.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+import Icon from './icons/Icon.astro';
+import { productPath, ROUTES } from '../utils/path';
+import { CARD_IMAGE_WIDTHS } from '../utils/responsiveImage';
+import { Badge } from '@/components/starwind/badge';
+import { Button } from '@/components/starwind/button';
+import { button } from '@/components/starwind/button/variants';
+
+const s = t.products;
+const main = cheatPages[0]!;
+const preview = main.images[0];
+const utilities = utilityPages.slice(0, 3);
+const mainHref = productPath(main.slug);
+---
+
+<section
+  id="products"
+  class="border-y border-border bg-muted/15 py-16 md:py-24"
+  aria-labelledby="products-title"
+>
+  <div class="mx-auto max-w-6xl px-5">
+    <SectionHeader as="h2" eyebrow={s.eyebrow} title={s.title} desc={s.subtitle} titleId="products-title" />
+
+    <ul class="store-catalog__benefits" aria-label="Store benefits">
+      {
+        productHub.benefits.map((benefit) => (
+          <li class="store-catalog__benefit">
+            <Icon name="check" size={15} />
+            <span>{benefit}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <article class="store-main-card store-card--clickable relative">
+      <a class="store-card__stretch" href={mainHref} aria-label={`View details: ${main.name}`}></a>
+      {
+        preview && (
+          <div class="store-main-card__media">
+            <ResponsiveImage
+              src={preview.src}
+              alt={preview.alt}
+              width={960}
+              height={540}
+              widths={CARD_IMAGE_WIDTHS}
+              sizes="(min-width: 960px) 560px, 100vw"
+              class="aspect-[16/10] w-full object-cover md:aspect-auto md:h-full"
+            />
+          </div>
+        )
+      }
+      <div class="store-main-card__body">
+        <div class="store-main-card__badges">
+          <Badge>Main product</Badge>
+          <Badge variant="warning">PC</Badge>
+        </div>
+        <p class="store-main-card__title brand-glow-title">ROB RUN CHEATS</p>
+        <p class="store-main-card__desc">{main.desc}</p>
+        <ul class="store-main-card__features">
+          {
+            main.features.map((feature) => (
+              <li>
+                <Icon name="check" size={14} />
+                <span>{feature}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="store-main-card__cta flex w-full flex-col gap-2">
+          <span class={button({ variant: 'primary', class: 'w-full pointer-events-none' })}>
+            {main.detailsLabel ?? `View details: ${main.name}`}
+            <Icon name="arrowRight" size={17} />
+          </span>
+          <Button as="a" href={ROUTES.store} variant="outline" class="relative z-10 w-full">
+            View ROB RUN Cheats store
+            <Icon name="arrowRight" size={17} />
+          </Button>
+        </div>
+      </div>
+    </article>
+
+    <div class="store-utilities">
+      <SectionHeader
+        as="h2"
+        eyebrow={productHub.utilitiesEyebrow}
+        title={productHub.utilitiesTitle}
+        titleId="home-utilities-title"
+        wide
+      />
+      <div class="store-utilities__grid">
+        {
+          utilities.map((product) => (
+            <a class="store-utility-card store-card--clickable" href={productPath(product.slug)}>
+              <p class="store-utility-card__category">{product.storeCategory ?? product.category}</p>
+              <h3 class="store-utility-card__title">{product.title}</h3>
+              <p class="store-utility-card__desc">{product.desc}</p>
+              <ul class="store-utility-card__features">
+                {product.features.map((feature) => (
+                  <li>
+                    <Icon name="check" size={13} />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="store-utility-card__cta">
+                <span class={button({ variant: 'primary', class: 'w-full pointer-events-none' })}>
+                  {product.detailsLabel ?? `View details: ${product.name}`}
+                  <Icon name="arrowRight" size={16} />
+                </span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

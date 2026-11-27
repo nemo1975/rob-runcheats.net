@@ -1,0 +1,71 @@
+---
+import '../styles/support-section.css';
+import { t } from '../i18n';
+import Icon from './icons/Icon.astro';
+import type { IconName } from './icons/types';
+import { Button } from '@/components/starwind/button';
+
+interface Props {
+  titleId?: string;
+  showTicketTips?: boolean;
+  class?: string;
+}
+
+const { titleId = 'support-title', showTicketTips = false, class: className } = Astro.props;
+const c = t.support;
+---
+
+<section
+  id="support"
+  class:list={['support-page py-10 md:py-14', className]}
+  aria-labelledby={titleId}
+>
+  <div class="mx-auto max-w-6xl px-5">
+    <header class="support-page__hero">
+      <p class="section-header__eyebrow">{c.eyebrow}</p>
+      <h1 id={titleId} class="support-page__title">{c.title}</h1>
+      <p class="support-page__subtitle">{c.subtitle}</p>
+    </header>
+
+    <ul class="support-page__cards">
+      {
+        c.channels.map((channel, index) => (
+          <li>
+            <article class="support-page__card">
+              <div class="support-page__card-icon" aria-hidden="true">
+                <Icon name={channel.icon as IconName} size={22} />
+              </div>
+              <h2 class="support-page__card-title">{channel.title}</h2>
+              <p class="support-page__card-desc">{channel.desc}</p>
+              <Button
+                as="a"
+                href={channel.href}
+                variant={index === 0 ? 'primary' : 'outline'}
+                class="support-page__card-cta mt-auto w-full"
+              >
+                {channel.linkLabel}
+                <Icon name="arrowUpRight" size={16} />
+              </Button>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      showTicketTips && (
+        <div class="support-page__tips">
+          <h2 class="support-page__tips-title">{c.ticketTitle}</h2>
+          <ul class="support-page__tips-grid">
+            {c.ticketItems.map((item) => (
+              <li class="support-page__tip">
+                <p class="support-page__tip-title">{item.title}</p>
+                <p class="support-page__tip-desc">{item.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>

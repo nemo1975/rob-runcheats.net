@@ -1,0 +1,63 @@
+---
+import '../../styles/product-cheat-page.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  getAllProductSlugs,
+  getProductPage,
+  productHub,
+} from '../../data/products';
+import { getPageSeoEntry } from '../../config/pageSeo';
+import { pageTitle } from '../../config/seo';
+import { breadcrumbSchema, productSchema } from '../../utils/schema';
+import ProductDetail from '../../components/ProductDetail.astro';
+import { webpSrc } from '../../utils/responsiveImage';
+
+export function getStaticPaths() {
+  return getAllProductSlugs().map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const product = getProductPage(slug!);
+const path = `/store/${product.slug}/`;
+const seo = getPageSeoEntry(path);
+const title = seo?.title ?? pageTitle(product.title);
+const description = seo?.description ?? product.desc;
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Products', path: productHub.path },
+  { name: product.title, path },
+];
+const hero = product.images[0];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={hero?.src}
+  ogImageAlt={hero?.alt}
+  jsonLd={[
+    productSchema({
+      name: product.title,
+      description: product.desc,
+      url: path,
+      offerUrl: product.buyUrl,
+      image: hero?.src,
+      sku: product.slug,
+    }),
+    breadcrumbSchema(breadcrumbs),
+  ]}
+>
+  {
+    hero && (
+      <link
+        slot="head"
+        rel="preload"
+        as="image"
+        href={webpSrc(hero.src, 640)}
+        type="image/webp"
+        fetchpriority="high"
+      />
+    )
+  }
+  <ProductDetail product={product} breadcrumbs={breadcrumbs} />
+</BaseLayout>

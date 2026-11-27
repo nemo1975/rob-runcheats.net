@@ -1,0 +1,35 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  desc?: string;
+  titleId?: string;
+  centered?: boolean;
+  wide?: boolean;
+  as?: 'h1' | 'h2';
+  brandGlow?: boolean;
+}
+
+const {
+  eyebrow,
+  title,
+  desc,
+  titleId,
+  centered = false,
+  wide = false,
+  as: HeadingTag = 'h1',
+  brandGlow = false,
+} = Astro.props;
+---
+
+<header
+  class:list={[
+    'section-header space-y-0',
+    wide && 'section-header--wide',
+    centered && 'mx-auto text-center',
+  ]}
+>
+  <p class="section-header__eyebrow">{eyebrow}</p>
+  <HeadingTag id={titleId} class:list={['section-header__title', brandGlow && 'brand-glow-title']}>{title}</HeadingTag>
+  {desc ? <p class:list={['section-header__subtitle', centered && 'mx-auto']}>{desc}</p> : null}
+</header>

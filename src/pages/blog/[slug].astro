@@ -1,0 +1,10 @@
+---
+import { getAllBlogSlugs } from '../../data/blog';
+import { blogPostPath } from '../../utils/path';
+
+export function getStaticPaths() {
+  return getAllBlogSlugs().map((slug) => ({ params: { slug } }));
+}
+
+return Astro.redirect(blogPostPath(Astro.params.slug!), 301);
+---

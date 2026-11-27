@@ -1,0 +1,82 @@
+---
+import { t } from '../i18n';
+import { getFeaturedBlogPosts } from '../data/blog';
+import WorkflowSection from './WorkflowSection.astro';
+import SectionHeader from './SectionHeader.astro';
+import BlogCard from './BlogCard.astro';
+import Icon from './icons/Icon.astro';
+import { ROUTES } from '../utils/path';
+import SiteFaqSection from './SiteFaqSection.astro';
+import { getLandingFaqs } from '../data/faq';
+import { Button } from '@/components/starwind/button';
+
+const homeFaqs = getLandingFaqs();
+const featuredPosts = getFeaturedBlogPosts(3);
+---
+
+<WorkflowSection />
+
+<section id="blog" class="border-y border-border bg-muted/20 py-16 md:py-24" aria-labelledby="blog-title">
+  <div class="mx-auto max-w-6xl px-5">
+    <SectionHeader as="h2" eyebrow={t.blog.eyebrow} title={t.blog.title} desc={t.blog.subtitle} titleId="blog-title" />
+
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
+      {featuredPosts.map((post, i) => (
+        <BlogCard post={post} index={i} />
+      ))}
+    </div>
+
+    <div class="mt-10 flex flex-wrap justify-start gap-3 lg:justify-center">
+      <Button as="a" href={ROUTES.blog} variant="outline">
+        {t.blog.viewAll}
+        <Icon name="arrowRight" size={17} />
+      </Button>
+      <Button as="a" href={ROUTES.forum} variant="outline">
+        Open forum
+      </Button>
+      <Button as="a" href={ROUTES.store} variant="outline">
+        View store
+      </Button>
+    </div>
+  </div>
+</section>
+
+<nav class="border-y border-border bg-muted/10 py-12 md:py-16" aria-label="Explore ROB RUN Cheats">
+  <div class="mx-auto max-w-6xl px-5">
+    <SectionHeader
+      as="h2"
+      eyebrow="Explore"
+      title="Every ROB RUN Cheats page stays one click away"
+      desc="Plans, overlays, setup, status, guides, and the community board all link back to each other."
+      titleId="explore-title"
+    />
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {[
+        { href: ROUTES.features, title: 'Features', desc: 'ESP, flight markers, radar, and soft aim.' },
+        { href: ROUTES.store, title: 'Store', desc: 'Monthly $35 and lifetime $150 plans.' },
+        { href: ROUTES.status, title: 'Status', desc: 'Compatibility notes after ROB RUN patches.' },
+        { href: ROUTES.setup, title: 'Setup', desc: 'Windows PC first-run order.' },
+        { href: ROUTES.preview, title: 'Preview', desc: 'Overlay screenshots before you buy.' },
+        { href: ROUTES.blog, title: 'Blog', desc: 'ROB RUN guides and Looty Bay notes.' },
+        { href: ROUTES.forum, title: 'Forum', desc: 'Guide discussions and patch notes.' },
+        { href: ROUTES.faq, title: 'FAQ', desc: 'Plans, compatibility, and checkout.' },
+        { href: '/rob-run-player-esp-guide/', title: 'Player ESP', desc: 'Role, clan, level, and distance.' },
+        { href: '/rob-run-vehicle-markers-guide/', title: 'Vehicle markers', desc: 'Occupied state, heading, and pursuit zones.' },
+        { href: '/rob-run-radar-features-guide/', title: 'Radar', desc: 'Local awareness beside ESP.' },
+        { href: '/rob-run-monthly-vs-lifetime-plans/', title: 'Plans compared', desc: 'Duration and price, same modules.' },
+      ].map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="block h-full rounded-2xl border border-border bg-card/80 px-4 py-4 transition-colors hover:border-primary/40"
+          >
+            <p class="font-semibold text-foreground">{item.title}</p>
+            <p class="mt-1 text-sm text-muted-foreground">{item.desc}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<SiteFaqSection id="faq" titleId="faq-title" items={homeFaqs} />
